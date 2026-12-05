@@ -1,0 +1,30 @@
+{
+  "name": "mahami",
+  "productName": "Mahami",
+  "version": "1.0.0",
+  "description": "Bilingual (Arabic/English) task planner",
+  "main": "electron/main.js",
+  "author": { "name": "YOUR NAME", "email": "you@example.com" },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mahami.app",
+    "productName": "Mahami",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["electron/**", "index.html", "css/**", "js/**", "assets/**", "manifest.json", "build/icon.png", "package.json"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": "dmg", "category": "public.app-category.productivity", "icon": "build/icon.png" },
+    "linux": { "target": ["AppImage", "deb"], "category": "Office", "icon": "build/icon.png" }
+  }
+}
